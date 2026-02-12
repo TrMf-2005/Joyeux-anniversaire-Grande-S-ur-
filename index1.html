@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOYEUX ANNIVERSAIRE</title>
+    <style>
+        body{
+            margin:0;
+            padding:0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg,#1f4037,#2e8b57,#3cb371);
+            text-align:center;
+            color:#fff;
+            overflow-x:hidden;
+        }
+
+        h1{
+            font-size: 2.5rem;
+            margin-top:20px;
+        }
+
+        .container{
+            padding:20px;
+        }
+
+        img{
+            width:90%;
+            max-width:300px;
+            border-radius:20px;
+            margin:15px 0;
+            box-shadow:0 10px 25px rgba(0,0,0,0.3);
+        }
+        button{
+            padding:12px 25px;
+            border:none;
+            border-radius:30px;
+            background:#fff;
+            color:linear-gradient(135deg,#1f4037,#2e8b57,#3cb371);
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+            margin-top:0px;
+            margin-bottom: 20px;
+        }
+        button:hover{
+            background:linear-gradient(135deg,#1f4037,#2e8b57,#3cb371);
+            color:#fff;
+            transform:scale(1.1);
+        }
+        .musique{
+            margin-top:20px;
+            padding:10px;
+            border-radius:20px;
+        }
+    </style>
+</head>
+<body>
+                <h1>Joyeux Anniversaire Grande Sœur 💚</h1>
+
+    <center>
+        <div>
+            <img src="gateau.png" alt="Happy Birthday">
+        </div>
+<a href="index0.html"><button id="finalBtn" style="display:none;">💚 Clique ici pour la suite de la surprise 💚</button></a>
+        <div class="musique" style="display: none;">
+            <audio id="audios" controls="controls" autoplay="autoplay"preload="auto">
+                <source src="Sidiki Diabaté joyeux anniversaire.mp3" type="audio/mp3">
+            </audio>
+        </div>
+    </center>
+    <script>
+let audio = document.getElementById("audios");
+let btn = document.getElementById("finalBtn");
+
+// Quand la musique se termine
+audio.addEventListener("ended", function(){
+    btn.style.display = "inline-block";
+});
+alert("Veuillez patientez pendant que la musique joue, la surprise arrive juste après 🎉🎂💚");
+    </script>
+    <script>
+        // Afficher la musique après 10 secondes
+        setTimeout(function(){
+            document.querySelector(".musique").style.display = "block";
+        }, 10000);
+</script>
+
+</body>
+</html>
+

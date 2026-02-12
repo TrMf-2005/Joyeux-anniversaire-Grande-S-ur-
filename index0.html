@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Anniversaire Grande Sœur 💚</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background: linear-gradient(135deg,#1f4037,#2e8b57,#3cb371);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* LOGIN */
+#loginPage{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+input{
+    padding:12px;
+    border:none;
+    border-radius:20px;
+    text-align:center;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    color:#2e8b57;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* MAIN */
+#mainContent{
+    display:none;
+    padding:20px;
+}
+
+/* Carte romantique */
+.romantic-card{
+    background: rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:20px;
+    max-width:700px;
+    margin:20px auto;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    backdrop-filter:blur(10px);
+}
+
+.romantic-card p{
+    line-height:1.7;
+    font-size:1.1rem;
+    min-height:100px;
+}
+
+/* Gâteau */
+.cake{
+    position:relative;
+    width:160px;
+    height:120px;
+    margin:20px auto;
+    background:#ffb6c1;
+    border-radius:10px;
+}
+
+.candle{
+    width:8px;
+    height:25px;
+    background:white;
+    position:absolute;
+    top:-25px;
+}
+
+.flame{
+    width:8px;
+    height:8px;
+    background:yellow;
+    border-radius:50%;
+    position:absolute;
+    top:-8px;
+    animation:flicker 0.3s infinite alternate;
+}
+
+@keyframes flicker{
+    from{transform:scale(1);}
+    to{transform:scale(1.4);}
+}
+
+/* Diaporama */
+.slideshow img{
+    width:100%;
+    max-width:300px;
+    border-radius:15px;
+    margin-top:15px;
+}
+
+/* 💚 COEURS VERTS */
+.heart{
+    position:fixed;
+    top:-10px;
+    font-size:22px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(100vh) rotate(360deg);
+        opacity:0;
+    }
+}
+.butterfly{
+    position:fixed;
+    pointer-events: none;
+    user-select: none;
+    transform-origin: center;
+    animation-name: fly;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes fly{
+    0% {transform: translate(0px,0px) rotate(0deg);}
+    25% {transform: translate(30px,-20px) rotate(10deg);}
+    50% {transform: translate(60px,15px) rotate(-10deg);}
+    75% {transform: translate(90px,-15px) rotate(15deg);}
+    100% {transform: translate(120px,0px) rotate(0deg);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loginPage">
+    <h2>🔐 VOULEZ-VOUS VOIR LA VRAIE SURPRISE, ENTREZ D'ABORD VOTRE AGE ACTUELLE, DADA CHERIE 🌹🌷</h2>
+    <input type="password" id="password" placeholder="Ton âge actuel 😉 : 00">
+    <button onclick="checkPassword()">Ouvrir</button>
+    <p id="error"></p>
+</div>
+
+<div id="loginPage" style="display:none;">
+
+    <audio id="audios" controls="controls" autoplay="autoplay"preload="auto">
+        <source src="Joyeux Anniversaire – Une Chanson d’Anniversaire Douce et Émotive.mp3" type="audio/mp3">
+    </audio>
+</div>
+
+
+
+<div id="mainContent">
+
+    <h1>🥳 Joyeux Anniversaire 🥳</h1>
+    <h2>🌸 <em>Merveille Odilone TCHIBOZO</em> 🌸</h2>
+
+    <div class="romantic-card">
+        <p>Ma grande sœur adorée ❤️,
+    Aujourd’hui est un jour spécial, car il célèbre une personne exceptionnelle.
+    T'es une belle femme forte et merveilleuse comme ton nom.
+    Je suis fier et heureux de t’avoir comme soeur 💖
+        </p>
+        
+
+
+        <p>Que cette nouvelle année t’apporte bonheur, succès, santé et amour.
+Que tes rêves deviennent réalité et que jamais, ton sourire ne s’éteigne  ✨
+        </p>
+
+    </div>
+    <button id="suite">La suite</button>
+            <div id="gateau"></div>
+
+    
+    <div class="romantic-card">
+        <p id="typedText"></p>
+        <p id="typedText2"></p>
+    </div>
+            <a href="Dada.html"><button>Une p'tite dernière chose ---></button></a>
+
+            <!--<audio id="audios" controls="controls" autoplay="autoplay"preload="auto">
+                <source src="Joyeux Anniversaire – Une Chanson d’Anniversaire Douce et Émotive.mp3" type="audio/mp3">
+            </audio>-->
+
+</div>
+<!-- Conteneur papillons -->
+<div id="butterflies"></div>
+
+<script>
+let ageCorrect = 24;   // 👉 Mets son âge
+let birthYear = 2002;  // 👉 Mets son année de naissance
+
+function checkPassword(){
+    let input=document.getElementById("password").value;
+    if(input==ageCorrect){
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("mainContent").style.display="block";
+        startTyping();
+        createCake();
+        startHearts();
+        startSlideshow();
+    }else{
+        document.getElementById("error").innerText="❌ Mauvais âge 😅";
+    }
+}
+
+/* MACHINE À ÉCRIRE */
+let text1=`Que cette journée soit remplie de bonheur, de rires et de moments inoubliables. 
+            Je te souhaite tout le meilleur pour cette nouvelle année qui commence pour toi. 
+            Profite de chaque instant et sache que tu es aimée plus que tu ne peux l'imaginer ! 🎉🎂💚`;
+
+let text2=`Je t'envoie tous mes calins possibles puisse qu'on ne peut se voir en ce jour qui est le tien💚  
+        Que Dieu te bénisse abondamment aujourd’hui et toujours en t'ouvrant les portes🙏`;
+
+let i=0,j=0;
+
+function startTyping(){
+    function type1(){
+        if(i<text1.length){
+            document.getElementById("typedText").innerHTML+=text1.charAt(i);
+            i++;
+            setTimeout(type1,40);
+        }else type2();
+    }
+    function type2(){
+        if(j<text2.length){
+            document.getElementById("typedText2").innerHTML+=text2.charAt(j);
+            j++;
+            setTimeout(type2,40);
+        }
+    }
+    type1();
+}
+
+/* GÂTEAU */
+function createCake(){
+    let cake=document.getElementById("cake");
+    for(let i=0;i<ageCorrect;i++){
+        let candle=document.createElement("div");
+        candle.className="candle";
+        candle.style.left=(i*10)+"px";
+        let flame=document.createElement("div");
+        flame.className="flame";
+        candle.appendChild(flame);
+        cake.appendChild(candle);
+    }
+}
+
+/* 💚 COEURS VERTS QUI TOMBENT */
+function startHearts(){
+    const greenShades = ["#00ff7f","#2ecc71","#3cb371","#66ff99","#00cc66"];
+    
+    setInterval(()=>{
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💚";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(Math.random()*3+3)+"s";
+        heart.style.color=greenShades[Math.floor(Math.random()*greenShades.length)];
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    },250);
+}
+
+/* DIAPORAMA */
+let images=["2.jpeg","4.jpg","6.jpeg"];
+let index=0;
+
+function startSlideshow(){
+    setInterval(()=>{
+        index++;
+        if(index>=images.length) index=0;
+        document.getElementById("slide").src=images[index];
+    },3000);
+}
+function createButterfly(){
+    const container = document.getElementById("butterflies");
+    const butterfly = document.createElement("div");
+    butterfly.className = "butterfly";
+    butterfly.innerText = "🦋"; // 👈 Emoji papillon
+
+    // Position initiale aléatoire
+    butterfly.style.left = Math.random() * window.innerWidth + "px";
+    butterfly.style.top = Math.random() * window.innerHeight + "px";
+
+    // Taille aléatoire
+    butterfly.style.fontSize = (20 + Math.random()*30) + "px";
+
+    // Durée et vitesse aléatoire
+    const duration = 5 + Math.random() * 5; // 5 à 10 secondes
+    butterfly.style.animationDuration = duration + "s";
+
+    container.appendChild(butterfly);
+
+    // Supprimer après l'animation
+    setTimeout(() => {
+        butterfly.remove();
+    }, duration * 1000);
+}
+
+// Crée un papillon toutes les 800 ms
+setInterval(createButterfly, 800);
+
+let boutonSuite = document.getElementById("suite");
+boutonSuite.addEventListener("click", function(){
+    document.getElementById("gateau").innerHTML = `
+        <div>
+            <img style="width:300px; height:450px" src="gateau.png" alt="Happy Birthday">
+        </div>
+    `;
+    boutonSuite.style.display = "none";
+});
+</script>
+
+</body>
+</html>
